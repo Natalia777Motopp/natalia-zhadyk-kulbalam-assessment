@@ -4,7 +4,7 @@ import uvicorn
 from fastapi import FastAPI, WebSocketDisconnect
 from router import (join, user, userwall, comment, group, group_post, friendship, images, order_lines, orders, product,
                     reviews, statistics,
-                    create_test_data)
+                    create_test_data, wishlist)
 from db import models
 from db.database import engine
 from auth import authentication
@@ -30,6 +30,7 @@ app.include_router(orders.router)
 app.include_router(order_lines.router)
 app.include_router(create_test_data.router)
 app.include_router(reviews.router)
+app.include_router(wishlist.router)
 
 #This enables communication between localhost 8000 and 3000
 origins = ["*"]

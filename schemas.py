@@ -1,6 +1,5 @@
 from typing import List, Optional
 from pydantic import BaseModel, EmailStr, field_validator, ConfigDict  # data validation = pydantic = class
-import re
 from datetime import datetime
 from enums import OrderStatus
 
@@ -267,3 +266,11 @@ class UserProductDisplay(BaseModel):
     email: str
     id: int
     products: List[Product] = []
+
+class Wishlist(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    wishlist_status: WishlistStatus
+    user_id: int
+
+

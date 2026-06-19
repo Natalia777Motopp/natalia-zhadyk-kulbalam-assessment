@@ -4,6 +4,7 @@ from sqlalchemy.sql.sqltypes import Integer, String, Boolean, DateTime, Float
 from sqlalchemy import Column, Table, Enum
 from .database import Base
 from enums import OrderStatus
+from sqlalchemy import UniqueConstraint
 
 
 # Define the association table for many-to-many relationship
@@ -175,3 +176,16 @@ class DbProductReview(Base):
     creator_id = Column (Integer, ForeignKey('users.id'))
     creator_username = relationship ('DbUser', back_populates='review')
     product = relationship ('DbProduct', back_populates='reviews')
+
+class DbWishlist(Base):
+    __tablename__ = 'wishlists'
+    id = Column(Integer, primary_key=True, index=True)
+    wishlist_status = Column(Enum(WishlistStatus), default=WishlistStatus.PENDING)
+    user_id = Column(Integer, ForeignKey('users.id'))
+    wishlist_lines = relationship('DbWishlistLine', back_populates='wishlist')
+
+class DbWishlistEntry(Base):
+    __tablename__ = 'wishlist_entries'
+    __table_args__ = (
+        UniqueConstraint('user_id', 'product_id', name='uq_wishlist_user_product'),
+    )
